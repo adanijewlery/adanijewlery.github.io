@@ -23,3 +23,8 @@ body[data-page=story]{padding-top:124px}
 .story-language{position:absolute;left:5%;right:auto;top:23px}
 html{scroll-padding-top:140px}
 @media(max-width:700px){body[data-page=story]{padding-top:112px}.story-header{height:112px;min-height:112px;padding:10px 6% 6px}.story-brand{top:16px;width:112px}.story-brand img{width:112px}.story-language{top:17px;left:6%;right:auto}.story-language select{width:76px;min-height:38px;padding:6px 4px;font-size:11px}.story-header nav{justify-content:space-between;gap:10px;font-size:11px}.story-header nav a{min-height:40px;padding-block:8px}html{scroll-padding-top:128px}}
+
+.brand-logo{display:block}
+@media(max-width:700px){.story-brand,.story-brand img{width:120px}.story-brand .brand-logo{line-height:0}}
+@media(max-width:360px){.story-brand,.story-brand img{width:112px}}
+@media(max-width:360px){.story-language{left:3%}}

@@ -22,3 +22,9 @@ html{scroll-padding-top:calc(var(--site-header-height,124px) + 16px)}
 .header.is-at-page-top .language-picker option{background:#080f2a;color:var(--ink)}
 .header.is-at-page-top .contact-nav{background:transparent;box-shadow:none;color:var(--ink);border:0;border-bottom:1px solid #dec08770;border-radius:0}
 .header.is-at-page-top nav>a{font-size:11px;text-shadow:0 1px 6px #0008}
+
+/* Outlined small-size mark: no bevel rasterization or device font fallback. */
+.brand-logo{display:block}
+@media(max-width:700px){.header .wordmark,.header .logo-metal{width:120px}.header .wordmark .logo-caption{font-size:6px;letter-spacing:.8px;line-height:1.5;margin-top:4px}.header .brand-logo{line-height:0}}
+@media(max-width:360px){.header .wordmark,.header .logo-metal{width:112px}}
+@media(max-width:360px){.header .language-picker{left:3%}}
