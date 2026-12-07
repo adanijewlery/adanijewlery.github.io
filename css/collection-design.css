@@ -1,0 +1,59 @@
+/* Approved collection presentation. Scoped to collections; hero and header unchanged. */
+:is(#pieces,#tennis){--royal-blue:#080f2a;--royal-cream:#F3EDE3;--royal-gold:#C5A572;--royal-type:"Bodoni Moda",Georgia,serif}
+html[lang=he] :is(#pieces,#tennis){--royal-type:"Frank Ruhl Libre","Times New Roman",serif}
+:is(#pieces,#tennis) :is(h2,h3,button,select,.catalogue-number){font-family:var(--royal-type)}
+#pieces .piece-grid,#tennis .tennis-grid{align-items:stretch;gap:24px 20px}
+#pieces .piece-grid>.piece,#tennis .tennis-grid>.tennis-card{background:var(--royal-cream);color:var(--royal-blue);border:0;border-radius:0;box-shadow:none;padding:0;margin:0;min-width:0;width:100%;grid-column:auto;align-self:stretch}
+#pieces .piece .image-button,#tennis .tennis-photo{background:#FFFFFF;border:0;border-radius:0;box-shadow:none;padding:0;aspect-ratio:1;overflow:hidden}
+#pieces .piece .image-button img,#tennis .tennis-photo img{position:static;display:block;width:100%;height:100%;aspect-ratio:1;object-fit:contain;transform:none;background:#FFFFFF}
+#pieces .piece .image-button::after{display:none}
+#pieces .piece figcaption{margin:0;padding:14px 12px 12px;border:0;min-height:100px}
+#pieces .piece h3,#tennis .tennis-card h3{color:var(--royal-blue);font-family:var(--royal-type);font-size:clamp(20px,1.7vw,25px);line-height:1.35;letter-spacing:0;font-weight:500;margin:0 0 8px}
+#pieces .piece .catalogue-number{font-family:var(--royal-type);font-size:12px;font-style:normal;color:#725b37;letter-spacing:.04em;margin-bottom:10px}
+#pieces .piece :is(figcaption>span:not(.catalogue-number),figcaption p,.instagram-source,.world-carat,.world-estimate-note,.world-purity),#tennis .tennis-card :is(p,.tennis-label){color:var(--royal-blue);line-height:1.65}
+#pieces .piece :is(.world-carat,.world-estimate-note,.world-purity,.world-gold-options){margin-inline:8px}
+#pieces .piece .image-button .zoom,#tennis .tennis-photo>span{background:var(--royal-blue);color:var(--royal-gold);padding:2px 9px;bottom:10px;right:10px}
+#pieces .piece .save-piece{background:var(--royal-blue);color:var(--royal-gold);border:1px solid var(--royal-gold);border-radius:0;top:10px;right:10px;inset-inline-end:10px;box-shadow:none}
+#pieces .piece .save-piece[aria-pressed=true]{background:var(--royal-gold);color:var(--royal-blue)}
+#pieces .piece :is(.world-gold-options button,.world-purity select),#tennis .tennis-card :is(.tennis-colours button,.tennis-enquire){background:var(--royal-blue);color:var(--royal-gold);border:1px solid var(--royal-gold);border-radius:0;box-shadow:none}
+#pieces .piece .world-gold-options button[aria-pressed=true],#tennis .tennis-colours button[aria-pressed=true]{outline:1px solid var(--royal-gold);outline-offset:2px}
+#pieces #cabinet-more,#tennis .collection-expand{background:var(--royal-blue);color:var(--royal-gold);border:1px solid var(--royal-gold);border-radius:0;font-family:var(--royal-type);padding:14px 30px}
+#tennis .tennis-card h3{margin:18px 8px 8px}
+#tennis .tennis-card> :is(p,.tennis-colours,.tennis-enquire,.tennis-label){margin-inline:8px}
+#tennis .tennis-enquire{display:inline-block;padding:10px 18px;margin-block:12px}
+:is(#pieces,#tennis) :is(button,a,select):focus-visible{outline:2px solid var(--royal-gold);outline-offset:4px}
+@media(min-width:1100px){#pieces .piece-grid,#tennis .tennis-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:701px) and (max-width:1099px){#pieces .piece-grid,#tennis .tennis-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px}}
+@media(max-width:700px){
+ #pieces .piece-grid,#pieces[data-active-category=sets] .piece-grid,#tennis .tennis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-inline:0;overflow:visible}
+ #pieces .piece-grid>.piece,#pieces[data-active-category=sets] .piece-grid>.piece,#tennis .tennis-grid>.tennis-card{padding:0;min-width:0;width:100%;max-width:100%}
+ #pieces .piece .image-button,#tennis .tennis-photo{padding:0}
+ #pieces .piece figcaption{padding:10px 7px;min-height:82px;margin:0}
+ #pieces .piece h3,#tennis .tennis-card h3{font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+ #pieces .piece .save-piece{width:30px;height:30px;top:5px;right:5px;inset-inline-end:5px}
+ #pieces .piece .save-piece svg{width:17px;height:17px}
+ #pieces .piece .image-button .zoom{bottom:10px;right:10px;font-size:16px}
+ #pieces .piece .world-gold-options{grid-template-columns:1fr}
+ #pieces .piece :is(.world-gold-options,.world-purity){margin-inline:3px}
+ #pieces .piece .world-purity{flex-wrap:wrap}
+ #pieces .piece .world-purity select{max-width:100%;width:100%}
+}
+@media(prefers-reduced-motion:reduce){#pieces .piece button,#tennis .tennis-card button{transition:none}}
+
+/* Frameless captions directly on the original brand blue. */
+#pieces .piece-grid>.piece,#tennis .tennis-grid>.tennis-card{background:transparent;color:#F3EDE3}
+#pieces .piece figcaption{background:transparent;padding:14px 0 10px}
+#pieces .piece h3,#tennis .tennis-card h3{color:#F3EDE3}
+#pieces .piece .catalogue-number{color:#D9BB88}
+#pieces .piece :is(figcaption>span:not(.catalogue-number),figcaption p,.instagram-source,.world-carat,.world-estimate-note,.world-purity),#tennis .tennis-card :is(p,.tennis-label){color:#D9BB88}
+#pieces .piece :is(.world-carat,.world-estimate-note,.world-purity,.world-gold-options){margin-inline:0}
+#tennis .tennis-card h3,#tennis .tennis-card> :is(p,.tennis-colours,.tennis-enquire,.tennis-label){margin-inline:0}
+@media(max-width:700px){#pieces .piece figcaption{padding:10px 0 8px}}
+/* Contemporary typography, scoped to the collection. */
+:is(#pieces,#tennis){--royal-type:"Heebo","Arial",sans-serif}
+html[lang=he] :is(#pieces,#tennis){--royal-type:"Heebo","Arial",sans-serif}
+#pieces .piece h3,#tennis .tennis-card h3{font-family:var(--royal-type);font-size:clamp(18px,1.45vw,21px);font-weight:500;line-height:1.55;letter-spacing:0;margin-bottom:8px}
+#pieces .piece :is(figcaption,.catalogue-number,.world-carat,.world-estimate-note,.world-purity,.world-gold-options),#tennis .tennis-card{font-family:var(--royal-type)}
+#pieces .piece .catalogue-number{font-size:11px;font-weight:400;line-height:1.65;letter-spacing:0}
+#pieces .piece figcaption>span:not(.catalogue-number){font-size:12px;line-height:1.7;font-weight:400;letter-spacing:0}
+@media(max-width:700px){#pieces .piece h3,#tennis .tennis-card h3{font-size:14px;line-height:1.5}}
