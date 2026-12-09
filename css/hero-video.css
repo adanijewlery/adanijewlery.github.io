@@ -9,3 +9,9 @@
 .hero .hero-copy h1{margin-bottom:22px}
 .hero :is(.scroll-arrow,.scroll-cue,.scroll-down){display:none!important}
 @media(min-width:701px){.hero .hero-copy{padding-block:32px 44px}}
+/* Mobile: modest enlargement, with navigation over the film's dark upper area. */
+@media(max-width:700px){
+ .hero{padding-top:0}
+ .hero .hero-image{height:calc(var(--site-header-height,140px) + 80vw);padding-top:var(--site-header-height,140px);aspect-ratio:auto}
+ .hero #hero-video{height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 50%}
+}
