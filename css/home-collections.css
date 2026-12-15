@@ -1,0 +1,11 @@
+/* Only the six home-page collection shortcuts generated after the hero. */
+.mobile-shop-nav{border:0;box-shadow:none}
+.mobile-shop-nav>p{margin:0 0 22px;text-align:center;color:#F3EDE3;font:500 25px/1.35 "Heebo",Arial,sans-serif;letter-spacing:0}
+.mobile-shop-nav>p::after{content:"";display:block;width:44px;height:1px;margin:13px auto 0;background:#C5A572}
+.mobile-shop-nav>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px;align-items:start}
+.mobile-shop-nav a{min-width:0;min-height:44px;padding:0;gap:10px;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;color:#F3EDE3}
+.mobile-shop-nav a:hover,.mobile-shop-nav a:active{border:0;background:transparent;box-shadow:none;color:#F3EDE3}
+.mobile-shop-nav a::before,.mobile-shop-nav a::after{display:none}
+.mobile-shop-nav a img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1;object-fit:contain;border:0;border-radius:4px;box-shadow:none}
+.mobile-shop-nav a>span{display:block;width:100%;font:400 15px/1.4 "Heebo",Arial,sans-serif;color:#F3EDE3;letter-spacing:0;text-align:center}
+@media(max-width:360px){.mobile-shop-nav>div{gap:20px 10px}.mobile-shop-nav a>span{font-size:14px}.mobile-shop-nav>p{font-size:24px}}
