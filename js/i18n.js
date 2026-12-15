@@ -1,6 +1,7 @@
 /* Local translations: no external service or network request is needed. */
 (() => {
   const rows = [
+["Discover ADANI", "גלו את ADANI", "Откройте ADANI"],
 ["Satin honeycomb diamond-cut yellow gold band","טבעת זהב צהוב בטקסטורת כוורת","Кольцо из жёлтого золота с фактурой сот"],
 ["Satin white gold rope-edge band","טבעת זהב לבן עם שוליים בחבל","Кольцо из белого золота с канатной окантовкой"],
 ["Two-tone checker diamond-cut band","טבעת דו גונית בחיתוך משבצות","Двухцветное кольцо с алмазной гранью в клетку"],
