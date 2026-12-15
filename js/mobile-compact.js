@@ -1,28 +1,5 @@
 /* Give phone collection rows visible swipe and keyboard-friendly browse controls. */
 (() => {
-  const nav = document.createElement('nav');
-  nav.className = 'mobile-shop-nav';
-  nav.setAttribute('aria-label', 'Shop by category');
-  const title = document.createElement('p');
-  title.textContent = 'Shop by category';
-  const links = document.createElement('div');
-  [['rings','Rings'],['necklaces','Necklaces'],['bracelets','Bracelets'],['earrings','Earrings'],['sets','Sets'],['design','Design your own']].forEach(([category,label]) => {
-    const link = document.createElement('a');
-    link.href = category === 'design' ? '#design' : '#pieces';
-    const source = category === 'design' ? document.querySelector('#photo-studio-image') : document.querySelector(`#pieces [data-category="${category}"] img`);
-    if (source) {
-      const image = document.createElement('img');
-      image.src = source.getAttribute('src'); image.alt = ''; image.loading = 'lazy';
-      image.width = 56; image.height = 56; link.append(image);
-    }
-    const text = document.createElement('span'); text.textContent = label; link.append(text);
-    if (category !== 'design') link.addEventListener('click', () => {
-      document.querySelector(`[data-filter="${category}"]`)?.click();
-      document.querySelector('#pieces .piece-grid')?.scrollTo({left:0,behavior:'instant'});
-    });
-    links.append(link);
-  });
-  nav.append(title, links); document.querySelector('.hero')?.after(nav);
   const selectors = '.inspiration-grid, #pieces .piece-grid, .tennis-grid, .house-feature-grid, .craft-films, .customer-review-grid, .detail-grid';
   document.querySelectorAll(selectors).forEach(rail => {
     if (rail.children.length < 2) return;
