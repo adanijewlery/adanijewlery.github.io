@@ -13,3 +13,7 @@
 #bestseller-lightbox .bestseller-lightbox-dots button[aria-pressed=true]::after{background:#c5a572}
 #bestseller-lightbox button:focus-visible{outline:1px solid #c5a572;outline-offset:-4px}
 @media(max-width:600px){#bestseller-lightbox{width:calc(100vw - 24px);max-width:calc(100vw - 24px)}#bestseller-lightbox #bestseller-lightbox-title{margin-top:12px}}
+
+/* Fill the portrait Jadi photograph across its entire square feature card. */
+#best-sellers .bestseller-photo[data-feature="jadi-minimal-yellow-velvet-v2"]{border:0;overflow:hidden}
+#best-sellers .bestseller-photo[data-feature="jadi-minimal-yellow-velvet-v2"] img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
