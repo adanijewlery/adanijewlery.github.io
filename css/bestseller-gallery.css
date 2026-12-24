@@ -1,0 +1,15 @@
+#bestseller-lightbox{position:fixed;inset:0;margin:auto;padding:34px 0 0;width:min(760px,calc(100vw - 32px));max-width:calc(100vw - 32px);height:fit-content;max-height:calc(100dvh - 24px);border:0;border-radius:0;background:transparent;color:#f3ede3;box-shadow:none;overflow:visible}
+#bestseller-lightbox::backdrop{background:rgba(0,0,0,.65)}
+#bestseller-lightbox[open]{display:flex;flex-direction:column;align-items:center;gap:0}
+#bestseller-lightbox .bestseller-lightbox-photo{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 152px);object-fit:contain;margin:0;border:0;border-radius:0;box-shadow:none;touch-action:pan-y;user-select:none;-webkit-user-drag:none;cursor:grab}
+#bestseller-lightbox .bestseller-lightbox-photo:active{cursor:grabbing}
+#bestseller-lightbox #bestseller-lightbox-title{margin:14px 0 0;padding:0;font:500 clamp(17px,2vw,22px)/1.4 var(--font-body,'Heebo',sans-serif);text-align:center;color:#f3ede3;letter-spacing:0}
+#bestseller-lightbox .bestseller-lightbox-close{position:absolute;top:-4px;right:-8px;display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#f3ede3;cursor:pointer}
+#bestseller-lightbox .bestseller-lightbox-close::before,#bestseller-lightbox .bestseller-lightbox-close::after{display:none}
+#bestseller-lightbox .bestseller-lightbox-dots{display:flex;justify-content:center;gap:0;direction:ltr}
+#bestseller-lightbox .bestseller-lightbox-dots[hidden]{display:none}
+#bestseller-lightbox .bestseller-lightbox-dots button{position:relative;display:block;width:32px;height:32px;min-height:32px;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer}
+#bestseller-lightbox .bestseller-lightbox-dots button::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:5px;height:5px;border:1px solid #c5a572;border-radius:50%;background:transparent}
+#bestseller-lightbox .bestseller-lightbox-dots button[aria-pressed=true]::after{background:#c5a572}
+#bestseller-lightbox button:focus-visible{outline:1px solid #c5a572;outline-offset:-4px}
+@media(max-width:600px){#bestseller-lightbox{width:calc(100vw - 24px);max-width:calc(100vw - 24px)}#bestseller-lightbox #bestseller-lightbox-title{margin-top:12px}}
