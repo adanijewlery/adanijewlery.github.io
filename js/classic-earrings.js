@@ -91,7 +91,7 @@
   }
   function paint(state){
     state.buttons.forEach(button=>setImage(button.querySelector('img'),state));
-    state.featureImages.forEach(img=>setImage(img,state));
+    state.featureImages.forEach(img=>{if(!img.closest("[data-fixed-feature-photo]"))setImage(img,state);});
     viewers.forEach(viewer=>{if(viewer.key===state.key)setImage(viewer.image,state);});
   }
   async function choose(state,metal,size){
