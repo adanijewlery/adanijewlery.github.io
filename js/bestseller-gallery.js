@@ -11,7 +11,7 @@
   const button=event.target.closest('[data-feature]');if(!button)return;
   event.preventDefault();event.stopImmediatePropagation();opener=button;
   title.textContent=button.closest('figure').querySelector('h3').textContent;
-  photos=button.dataset.feature==='october-ring-marquise-shoulders'?['assets/bestseller-gallery/marquise-product.jpeg','assets/bestseller-gallery/marquise-model.jpeg']:button.dataset.feature==='classic-round-diamond-studs'?['assets/bestseller-gallery/classic-round-studs-product.jpeg','assets/bestseller-gallery/classic-round-studs-model.jpeg']:[button.querySelector('img').currentSrc||button.querySelector('img').src];
+  photos=button.dataset.feature==='inspiration-modern-lariat'?['assets/bestseller-gallery/lariat-product.jpeg','assets/bestseller-gallery/lariat-model.jpeg']:button.dataset.feature==='october-ring-marquise-shoulders'?['assets/bestseller-gallery/marquise-product.jpeg','assets/bestseller-gallery/marquise-model.jpeg']:button.dataset.feature==='classic-round-diamond-studs'?['assets/bestseller-gallery/classic-round-studs-product.jpeg','assets/bestseller-gallery/classic-round-studs-model.jpeg']:[button.querySelector('img').currentSrc||button.querySelector('img').src];
   dots.replaceChildren(...photos.map((_,i)=>{const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',words()[i]);dot.addEventListener('click',()=>show(i));return dot;}));
   dots.hidden=photos.length<2;close.setAttribute('aria-label',words()[2]);show(0);overlay.showModal();photos.slice(1).forEach(src=>{new Image().src=src;});
  },true);
