@@ -4,15 +4,16 @@
  overlay.innerHTML='<button type="button" class="bestseller-lightbox-close" aria-label="Close gallery"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><img class="bestseller-lightbox-photo" alt="" draggable="false"><h2 id="bestseller-lightbox-title"></h2><div class="bestseller-lightbox-dots" role="group" aria-label="Photographs"></div>';
  document.body.append(overlay);
  const image=overlay.querySelector('img'),title=overlay.querySelector('h2'),dots=overlay.querySelector('.bestseller-lightbox-dots'),close=overlay.querySelector('button');
- let photos=[],index=0,opener=null,start=null;
+ let photos=[],index=0,opener=null,start=null,modelFirst=false;
  const words=()=>document.documentElement.lang==='he'?['התכשיט בלבד','על הדוגמנית','סגירת הגלריה']:document.documentElement.lang==='ru'?['Украшение','На модели','Закрыть галерею']:['Jewellery only','On the model','Close gallery'];
- function show(next){index=(next+photos.length)%photos.length;image.src=photos[index];image.alt=title.textContent+' — '+words()[index];dots.querySelectorAll('button').forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));}
+ function show(next){index=(next+photos.length)%photos.length;image.src=photos[index];image.alt=title.textContent+' — '+words()[modelFirst?1-index:index];dots.querySelectorAll('button').forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));}
  document.querySelector('#best-sellers').addEventListener('click',event=>{
   const button=event.target.closest('[data-feature]');if(!button)return;
   event.preventDefault();event.stopImmediatePropagation();opener=button;
   title.textContent=button.closest('figure').querySelector('h3').textContent;
-  photos=button.dataset.feature==='atelier-round-bangle-yellow'?['assets/bestseller-gallery/bangle-product.jpeg','assets/bestseller-gallery/bangle-model.jpeg']:button.dataset.feature==='inspiration-modern-lariat'?['assets/bestseller-gallery/lariat-product.jpeg','assets/bestseller-gallery/lariat-model.jpeg']:button.dataset.feature==='october-ring-marquise-shoulders'?['assets/bestseller-gallery/marquise-product.jpeg','assets/bestseller-gallery/marquise-model.jpeg']:button.dataset.feature==='classic-round-diamond-studs'?['assets/bestseller-gallery/classic-round-studs-product.jpeg','assets/bestseller-gallery/classic-round-studs-model.jpeg']:[button.querySelector('img').currentSrc||button.querySelector('img').src];
-  dots.replaceChildren(...photos.map((_,i)=>{const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',words()[i]);dot.addEventListener('click',()=>show(i));return dot;}));
+  modelFirst=button.dataset.feature==='classic-petite-diamond-huggies';
+  photos=modelFirst?['assets/bestseller-gallery/huggies-model.jpeg','assets/bestseller-gallery/huggies-product.jpeg']:button.dataset.feature==='atelier-round-bangle-yellow'?['assets/bestseller-gallery/bangle-product.jpeg','assets/bestseller-gallery/bangle-model.jpeg']:button.dataset.feature==='inspiration-modern-lariat'?['assets/bestseller-gallery/lariat-product.jpeg','assets/bestseller-gallery/lariat-model.jpeg']:button.dataset.feature==='october-ring-marquise-shoulders'?['assets/bestseller-gallery/marquise-product.jpeg','assets/bestseller-gallery/marquise-model.jpeg']:button.dataset.feature==='classic-round-diamond-studs'?['assets/bestseller-gallery/classic-round-studs-product.jpeg','assets/bestseller-gallery/classic-round-studs-model.jpeg']:[button.querySelector('img').currentSrc||button.querySelector('img').src];
+  dots.replaceChildren(...photos.map((_,i)=>{const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',words()[modelFirst?1-i:i]);dot.addEventListener('click',()=>show(i));return dot;}));
   dots.hidden=photos.length<2;close.setAttribute('aria-label',words()[2]);show(0);overlay.showModal();photos.slice(1).forEach(src=>{new Image().src=src;});
  },true);
  close.addEventListener('click',()=>overlay.close());
